@@ -327,7 +327,7 @@ Base models: Whisper (`openai/whisper-small`) and
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE).
-Model weights, adapters, and the knowledge-base data are distributed
-separately and remain subject to the terms of their respective base
-models and data sources.
+No license is granted for the code in this repository; all rights are
+reserved by the author. Model weights, adapters, and the knowledge-base
+data are distributed separately and remain subject to the terms of their
+respective base models and data sources.
