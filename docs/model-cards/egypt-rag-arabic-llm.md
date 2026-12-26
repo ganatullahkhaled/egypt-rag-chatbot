@@ -1,6 +1,7 @@
 ---
 language:
   - ar
+base_model: Qwen/Qwen2.5-1.5B-Instruct
 license: other
 library_name: transformers
 pipeline_tag: text-generation
@@ -39,8 +40,13 @@ at a local copy.
   outside the corpus may still produce unsupported answers.
 - Not evaluated with published metrics yet.
 
+## Training
+
+Base model: [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct).
+LoRA configuration: `r=16`, `lora_alpha=32`, `lora_dropout=0.05`, target modules `q_proj`,
+`k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`.
+
 ## License
 
-These weights are a fine-tune of a base
-model and remain subject to that base model's terms; check the base model
-license before redistribution or commercial use.
+These weights are a fine-tune of Qwen2.5-1.5B-Instruct, which is released
+under Apache 2.0; its terms continue to apply.

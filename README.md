@@ -341,6 +341,10 @@ These sentences come from the development training notebook. The audio is
 synthetic (gTTS) and the sentences share templates with the training data, so
 the scores do not represent performance on real speakers.
 
+**Arabic LLM:** [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache 2.0) fine-tuned
+with LoRA: `r=16`, `lora_alpha=32`, `lora_dropout=0.05`, target modules `q_proj`,
+`k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`.
+
 Still to be evaluated: retrieval quality, answer groundedness with and without
 verification, and end-to-end latency on CPU.
 
