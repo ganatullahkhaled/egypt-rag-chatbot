@@ -1,0 +1,136 @@
+{
+  "attempted_count": 22,
+  "description": "Source URLs attempted when building the Egypt RAG chatbot knowledge base. URLs and attribution only; scraped text is not redistributed in this repository.",
+  "included_count": 17,
+  "sources": [
+    {
+      "category": "daily_life",
+      "filename": "daily_life_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/مصر_القديمة"
+    },
+    {
+      "category": "daily_life",
+      "filename": "daily_life_02.txt",
+      "status": "included",
+      "url": "https://mawdoo3.com/الحياة_الاجتماعية_في_مصر_القديمة"
+    },
+    {
+      "category": "daily_life",
+      "filename": "daily_life_03.txt",
+      "status": "included",
+      "url": "https://hurghadalovers.com/ar/the-ancient-egyptian-family/"
+    },
+    {
+      "category": "daily_life",
+      "filename": "daily_life_04.txt",
+      "status": "included",
+      "url": "https://arabicpost.net/ثقافة/2024/07/11/المصريين-القدماء-2/"
+    },
+    {
+      "category": "daily_life",
+      "status": "failed_or_too_short",
+      "url": "https://jazeeljo.com/ancegycivi/"
+    },
+    {
+      "category": "daily_life",
+      "filename": "daily_life_06.txt",
+      "status": "included",
+      "url": "https://mused.com/ru/stories/272/kyf-knt-lhy-lywmy-fy-msr-lqdym-bljyz/"
+    },
+    {
+      "category": "daily_life",
+      "status": "failed_or_too_short",
+      "url": "https://sis.gov.eg/ar/مصر/الثقافة/تنوع-الثقافة-المصرية/الثقافة-المصرية-القديمة/"
+    },
+    {
+      "category": "industries",
+      "filename": "industries_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/الصناعة_في_مصر_القديمة"
+    },
+    {
+      "category": "industries",
+      "filename": "industries_02.txt",
+      "status": "included",
+      "url": "https://hurghadalovers.com/ar/industry-in-ancient-egypt/"
+    },
+    {
+      "category": "industries",
+      "status": "failed_or_too_short",
+      "url": "https://ancientegyptcivilization.com/industry-in-ancient-egypt/"
+    },
+    {
+      "category": "agriculture",
+      "filename": "agriculture_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/الزراعة_في_مصر_القديمة"
+    },
+    {
+      "category": "agriculture",
+      "filename": "agriculture_02.txt",
+      "status": "included",
+      "url": "https://hurghadalovers.com/ar/agriculture-in-ancient-egypt/"
+    },
+    {
+      "category": "agriculture",
+      "filename": "agriculture_03.txt",
+      "status": "included",
+      "url": "https://planting.mawdoo3.com/p/معلومات-عن-الزراعة-في-مصر-القديمة"
+    },
+    {
+      "category": "agriculture",
+      "filename": "agriculture_04.txt",
+      "status": "included",
+      "url": "https://planting.mawdoo3.com/p/أدوات-الزراعة-في-مصر-القديمة"
+    },
+    {
+      "category": "agriculture",
+      "filename": "agriculture_05.txt",
+      "note": "Scraped successfully (85 words) but dropped by the 150-word minimum.",
+      "status": "dropped_too_short",
+      "url": "https://aawsat.com/home/article/3230816/"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/ديانة_قدماء_المصريين"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_02.txt",
+      "status": "included",
+      "url": "https://www.marefa.org/الدين_في_مصر_القديمة"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_03.txt",
+      "status": "included",
+      "url": "https://hafryat.com/ar/blog/الدين-في-زمن-الفراعنة"
+    },
+    {
+      "category": "religion",
+      "status": "failed_or_too_short",
+      "url": "https://egyptiangeographic.com/ar/news/show/65"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_05.txt",
+      "status": "included",
+      "url": "https://mawdoo3.com/أهمية_الديانة_المصرية_القديمة_ومصادرها_وخصائصها"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_06.txt",
+      "status": "included",
+      "url": "https://mused.com/ar/stories/359/ldyn-lmsry-lqdym-bmbd-lqsr/"
+    },
+    {
+      "category": "general",
+      "filename": "general_01.txt",
+      "status": "included",
+      "url": "https://www.tboacademy.com/ar/blog/exploring-ancient-culture-of-egypt"
+    }
+  ]
+}
