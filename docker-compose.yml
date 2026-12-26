@@ -1,0 +1,33 @@
+# Egypt RAG Chatbot — local CPU deployment.
+#
+# Before running:
+#   1. Put the downloaded models in ./models/merged-model and
+#      ./models/whisper-adapter, and the Chroma store in ./vectordb
+#      (see README "Model downloads").
+#   2. Optionally copy .env.example to .env and set GROQ_API_KEY.
+#
+# Usage:
+#   docker compose build
+#   docker compose run --rm chatbot --question "ما هي أهم الصناعات عند المصريين القدماء؟"
+#   docker compose run --rm chatbot            # interactive chat
+services:
+  chatbot:
+    build: .
+    image: egypt-rag-chatbot:latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MODEL_PATH: /app/models/merged-model
+      VECTORDB_PATH: /app/vectordb
+      WHISPER_ADAPTER_PATH: /app/models/whisper-adapter
+      DEVICE: cpu
+    volumes:
+      - ./models:/app/models:ro
+      - ./vectordb:/app/vectordb:ro
+      - hf-cache:/app/.cache/huggingface
+    stdin_open: true
+    tty: true
+
+volumes:
+  hf-cache:
