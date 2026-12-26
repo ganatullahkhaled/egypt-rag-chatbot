@@ -34,5 +34,5 @@ Transcription forces Arabic decoding.
 
 ## License
 
-The chatbot code is MIT-licensed. Whisper base model terms apply to the
+Whisper base model terms apply to the
 underlying model.
