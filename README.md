@@ -1,0 +1,285 @@
+# Egypt RAG Chatbot
+
+A retrieval-augmented generation (RAG) chatbot that answers questions in
+Arabic about ancient Egyptian heritage, artifacts, and traditional crafts.
+It combines a LoRA fine-tuned Arabic LLM, a ChromaDB knowledge base,
+multilingual embeddings, fine-tuned Whisper voice input, and an optional
+Groq-based hallucination check. Everything runs locally on CPU.
+
+Developed in collaboration with Cairo University's Faculty of Archaeology.
+
+> **Status:** research / portfolio project. Model weights and the built
+> vector database are not stored in this repository (see
+> [Model downloads](#model-downloads)).
+
+## Features
+
+- **Grounded Arabic Q&A** — answers are generated from retrieved source
+  chunks, with the sources and similarity scores available for inspection.
+- **LoRA fine-tuned Arabic LLM** — a merged fine-tuned model served
+  locally with Hugging Face Transformers on CPU.
+- **Semantic retrieval** — `intfloat/multilingual-e5-base` embeddings
+  indexed in ChromaDB (collection: `egypt_knowledge`) via LangChain.
+- **Voice input** — ask by microphone or audio file using a fine-tuned
+  `openai/whisper-small` model with a LoRA adapter, transcribed to Arabic.
+- **Hallucination check (optional)** — the generated answer is verified
+  against the retrieved context through the Groq API and corrected if it
+  contains unsupported claims; any failure falls back to the original
+  answer. Disabled automatically when no API key is configured.
+
+## Architecture
+
+```text
+                 ┌────────────────────────────┐
+  voice ───────► │ Whisper-small + LoRA       │ ──► Arabic question text
+                 └────────────────────────────┘                │
+  text ────────────────────────────────────────────────────────┤
+                                                               ▼
+                 ┌────────────────────────────┐   ┌────────────────────────┐
+                 │ multilingual-e5-base       │──►│ ChromaDB               │
+                 │ embeddings                 │   │ (egypt_knowledge)      │
+                 └────────────────────────────┘   └───────────┬────────────┘
+                                                              │ top-k chunks
+                                                              ▼
+                 ┌────────────────────────────┐   ┌────────────────────────┐
+                 │ LoRA fine-tuned Arabic LLM │◄──│ prompt = context +     │
+                 │ (local, CPU)               │   │ question               │
+                 └───────────┬────────────────┘   └────────────────────────┘
+                             │ draft answer
+                             ▼
+                 ┌────────────────────────────┐
+                 │ Groq verification          │ ──► final Arabic answer
+                 │ (optional, API key needed) │     + sources
+                 └────────────────────────────┘
+```
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Language | Python |
+| LLM serving | PyTorch, Hugging Face Transformers, PEFT (LoRA) |
+| Embeddings | `intfloat/multilingual-e5-base`, sentence-transformers |
+| Vector store / RAG | ChromaDB, LangChain |
+| Speech-to-text | Whisper-small (fine-tuned, LoRA), librosa, sounddevice |
+| Answer verification | Groq API (optional) |
+| Deployment | Docker / Docker Compose (CPU image, models mounted as volumes) |
+| Ingestion | requests, BeautifulSoup, lxml |
+
+## Knowledge base & data sources
+
+The knowledge base was built from **17 Arabic web documents**
+(~56k words after cleaning) about ancient Egyptian daily life,
+industries, agriculture, and religion, split into **167 chunks**
+(2,500 characters, 500 overlap) and embedded with
+`intfloat/multilingual-e5-base` into ChromaDB.
+
+22 source URLs were attempted across five categories
+(`daily_life` 5 documents, `religion` 5, `agriculture` 4,
+`industries` 2, `general` 1 in the final corpus); 4 pages failed or
+returned too little content and 1 was dropped for being under
+150 words. Final-corpus source domains: `ar.wikipedia.org` (4),
+`hurghadalovers.com` (3), `mawdoo3.com` (2),
+`planting.mawdoo3.com` (2), `mused.com` (2), and one each from
+`arabicpost.net`, `marefa.org`, `hafryat.com`, and `tboacademy.com`.
+The full attempted-URL list, with per-URL status, is in
+[`data/SOURCES.md`](data/SOURCES.md)
+(machine-readable: [`data/sources.json`](data/sources.json)).
+
+**The scraped corpus text is not redistributed in this repository** —
+only the source URLs, for attribution and reproducibility. Arabic
+Wikipedia content is CC BY-SA; the other sites' terms are not
+verified here, so respect each site's terms/`robots.txt` if you
+rebuild, and keep scraped text local unless you have permission to
+share it. Chunk metadata (`source`, `category`, `filename`) keeps
+every answer traceable to its origin page.
+
+Rebuild the vector store locally:
+
+```bash
+# Scrape the documented source URLs and build ./vectordb
+python scripts/build_vectordb.py --from-urls --output vectordb
+
+# Or build from a local all_documents.json you already have
+python scripts/build_vectordb.py --from-json path/to/all_documents.json --output vectordb
+
+# List sources without any network access
+python scripts/build_vectordb.py --dry-run
+```
+
+Pages change over time, so a rebuild may not reproduce the exact
+original 167 chunks.
+
+## Repository structure
+
+```text
+egypt-rag-chatbot/
+├── README.md
+├── requirements.txt
+├── Dockerfile            # CPU image (models mounted, not baked in)
+├── docker-compose.yml    # one-command local deployment
+├── .env.example          # configuration template (copy to .env)
+├── src/
+│   ├── cli.py            # command-line entry point
+│   ├── config.py         # environment-based settings
+│   ├── llm.py            # fine-tuned Arabic LLM loading + generation
+│   ├── rag_pipeline.py   # retrieval, prompting, ask() / voice helpers
+│   ├── speech.py         # Whisper transcription + microphone recording
+│   └── verify.py         # optional Groq hallucination check
+├── data/
+│   ├── SOURCES.md        # knowledge-base source URLs + licensing notes
+│   └── sources.json      # machine-readable source list (URLs only)
+├── scripts/
+│   └── build_vectordb.py # scrape/clean/chunk/embed -> ChromaDB
+├── notebooks/
+│   └── demo.ipynb        # minimal demo using the src package
+└── tests/
+    └── test_smoke.py     # lightweight tests, no model downloads needed
+```
+
+## Setup
+
+Requirements: Python 3.10+, enough RAM/disk for the local models, and
+PortAudio if you want microphone input
+(Linux: `sudo apt-get install libportaudio2`, macOS: `brew install portaudio`).
+
+```bash
+git clone <repository-url>
+cd egypt-rag-chatbot
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# CPU-only PyTorch (recommended, matches development setup)
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+
+cp .env.example .env             # then edit paths / API key
+```
+
+### Docker (recommended)
+
+The image contains the code and CPU dependencies only; model weights
+stay on your machine and are mounted read-only, so the image stays
+rebuildable and the multi-GB models never enter the build context.
+
+```bash
+# 1. Place models in ./models/merged-model and ./models/whisper-adapter,
+#    and the Chroma store in ./vectordb (see Model downloads below).
+# 2. Optional: cp .env.example .env  (set GROQ_API_KEY if wanted)
+docker compose build
+docker compose run --rm chatbot --question "ما هي أهم الصناعات عند المصريين القدماء؟"
+docker compose run --rm chatbot              # interactive chat
+docker compose run --rm chatbot --help       # all CLI options
+```
+
+## Model downloads
+
+The model weights are too large for a Git repository and are **not**
+included here. Download them separately and point `.env` at the folders:
+
+| Artifact | Expected local path | Download |
+| --- | --- | --- |
+| Fine-tuned Arabic LLM (merged) | `models/merged-model/` | [GanatullahKhaled/egypt-rag-arabic-llm](https://huggingface.co/GanatullahKhaled/egypt-rag-arabic-llm) |
+| LLM LoRA adapter (alternative to merged) | `models/lora-adapter/` | [GanatullahKhaled/egypt-rag-arabic-llm-lora](https://huggingface.co/GanatullahKhaled/egypt-rag-arabic-llm-lora) |
+| Fine-tuned Whisper adapter | `models/whisper-adapter/` | [GanatullahKhaled/egypt-whisper-arabic-lora](https://huggingface.co/GanatullahKhaled/egypt-whisper-arabic-lora) |
+| Built ChromaDB vector store | `vectordb/` | Rebuild from sources (below); not redistributed |
+
+The base models (`openai/whisper-small`,
+`intfloat/multilingual-e5-base`) are downloaded automatically from
+Hugging Face on first run.
+
+To rebuild the vector store from the documented web sources instead,
+see [Knowledge base & data sources](#knowledge-base--data-sources):
+
+```bash
+python scripts/build_vectordb.py --from-urls --output vectordb
+```
+
+## Configuration
+
+All settings come from environment variables (see `.env.example`):
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `MODEL_PATH` | `models/merged-model` | Fine-tuned LLM folder |
+| `VECTORDB_PATH` | `vectordb` | ChromaDB persist directory |
+| `WHISPER_BASE_MODEL` | `openai/whisper-small` | Base Whisper model |
+| `WHISPER_ADAPTER_PATH` | `models/whisper-adapter` | Fine-tuned Whisper adapter |
+| `EMBEDDING_MODEL` | `intfloat/multilingual-e5-base` | Embedding model |
+| `COLLECTION_NAME` | `egypt_knowledge` | Chroma collection name |
+| `DEVICE` | `cpu` | Inference device |
+| `MAX_NEW_TOKENS` | `400` | Generation length limit |
+| `TEMPERATURE` / `TOP_P` | `0.3` / `0.9` | Sampling parameters |
+| `GROQ_API_KEY` | *(empty)* | Enables the verification step |
+| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Verification model |
+
+Never commit a real `.env` or API key.
+
+## Usage
+
+Text question:
+
+```python
+from src.config import Settings
+from src.rag_pipeline import EgyptRAGChatbot
+
+chatbot = EgyptRAGChatbot(Settings.from_env())
+answer = chatbot.ask(
+    "ما هي أهم الصناعات التي عرفها المصريون القدماء؟",
+    show_sources=True,
+)
+print(answer)
+```
+
+Voice question (microphone or audio file):
+
+```python
+from src.speech import WhisperTranscriber
+
+transcriber = WhisperTranscriber(Settings.from_env())
+answer = chatbot.ask_by_voice(transcriber, duration=6)
+# or: chatbot.ask_from_audio_file("question.wav", transcriber)
+```
+
+Or open `notebooks/demo.ipynb`. Note that CPU inference is slow:
+expect roughly 1–3 minutes per answer on typical hardware.
+
+## Evaluation
+
+TODO: publish evaluation results before citing any numbers, e.g.
+
+- retrieval quality on a held-out Arabic question set,
+- answer groundedness / hallucination rate with and without verification,
+- Whisper word error rate (WER) on held-out Arabic speech,
+- end-to-end latency on CPU.
+
+## Limitations
+
+- CPU-only inference is slow (minutes per answer).
+- Answer quality is bounded by the knowledge base; questions outside
+  the corpus should be declined by the prompt, but this is not
+  guaranteed.
+- The optional verification step depends on an external API (Groq)
+  and sends the question, retrieved context, and draft answer to it.
+- Voice input needs a local microphone and PortAudio.
+
+## Roadmap
+
+- [x] Publish model weights on Hugging Face and link them above
+- [ ] Add an evaluation set and report metrics
+- [ ] Add screenshots / a short demo recording
+- [ ] ASP.NET Core backend API that calls this Python service, so the
+      chatbot can be integrated into web applications
+
+## Acknowledgements
+
+Built in collaboration with Cairo University's Faculty of Archaeology.
+Base models: Whisper (`openai/whisper-small`) and
+`intfloat/multilingual-e5-base`.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
+Model weights, adapters, and the knowledge-base data are distributed
+separately and remain subject to the terms of their respective base
+models and data sources.
