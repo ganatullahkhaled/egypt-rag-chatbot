@@ -41,6 +41,6 @@ at a local copy.
 
 ## License
 
-The chatbot code is MIT-licensed. These weights are a fine-tune of a base
+These weights are a fine-tune of a base
 model and remain subject to that base model's terms; check the base model
 license before redistribution or commercial use.
