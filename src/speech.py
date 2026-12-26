@@ -57,7 +57,7 @@ class WhisperTranscriber:
         audio, _sr = librosa.load(audio_path, sr=16000)
         input_features = self._processor.feature_extractor(
             audio, sampling_rate=16000, return_tensors="pt"
-        ).input_features
+        ).input_features.to(self._model.device)
         with torch.no_grad():
             predicted_ids = self._model.generate(
                 input_features,

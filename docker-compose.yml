@@ -24,7 +24,7 @@ services:
       DEVICE: cpu
     volumes:
       - ./models:/app/models:ro
-      - ./vectordb:/app/vectordb:ro
+      - ./vectordb:/app/vectordb  # Chroma needs write access
       - hf-cache:/app/.cache/huggingface
     stdin_open: true
     tty: true

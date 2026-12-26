@@ -246,6 +246,11 @@ def build_vectordb(chunks: list, output: Path, settings: Settings) -> None:
         model_kwargs={"device": settings.device},
         encode_kwargs={"normalize_embeddings": True},
     )
+    # from_documents appends, so drop any previous build first.
+    Chroma(
+        persist_directory=str(output),
+        collection_name=settings.collection_name,
+    ).delete_collection()
     Chroma.from_documents(
         documents=chunks,
         embedding=embeddings,

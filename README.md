@@ -206,7 +206,8 @@ cp .env.example .env             # then edit paths / API key
 ### Docker (recommended)
 
 The image contains the code and CPU dependencies only; model weights
-stay on your machine and are mounted read-only, so the image stays
+stay on your machine and are mounted (models read-only; `vectordb/`
+writable, because Chroma writes to it), so the image stays
 rebuildable and the multi-GB models never enter the build context.
 
 ```bash
@@ -258,7 +259,7 @@ All settings come from environment variables (see `.env.example`):
 | `MAX_NEW_TOKENS` | `400` | Generation length limit |
 | `TEMPERATURE` / `TOP_P` | `0.3` / `0.9` | Sampling parameters |
 | `GROQ_API_KEY` | *(empty)* | Enables the verification step |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Verification model |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Verification model |
 
 Never commit a real `.env` or API key.
 

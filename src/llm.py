@@ -71,7 +71,7 @@ class ArabicLLM:
         except Exception:  # tokenizer without a chat template
             text = f"{SYSTEM_PROMPT}\n\n{prompt}"
 
-        inputs = self._tokenizer(text, return_tensors="pt")
+        inputs = self._tokenizer(text, return_tensors="pt").to(self._model.device)
         with torch.no_grad():
             outputs = self._model.generate(
                 **inputs,
