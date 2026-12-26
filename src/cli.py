@@ -73,10 +73,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     # Default / --interactive: simple REPL (Ctrl+C or 'exit' to quit).
-    print("Egypt RAG Chatbot — اكتب سؤالك، أو exit للخروج")
+    print("Egypt RAG Chatbot - type your question in Arabic, or exit to quit")
     while True:
         try:
-            question = input("\nالسؤال: ").strip()
+            question = input("\nYour question: ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             return 0
