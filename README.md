@@ -145,9 +145,8 @@ egypt-rag-chatbot/
 Open [`notebooks/run_on_colab.ipynb`](notebooks/run_on_colab.ipynb) in
 Google Colab, select a T4 GPU runtime, and run the cells in order. The
 notebook clones this repository, downloads the models from Hugging Face,
-and starts an interactive chat. (It copies the vector database from the
-author's Google Drive; other users should rebuild it with
-`scripts/build_vectordb.py --from-urls` as shown below.)
+builds the knowledge base from the documented source URLs, and starts an
+interactive chat. No accounts or Drive access are needed.
 
 ### Option B: Local (Python)
 
