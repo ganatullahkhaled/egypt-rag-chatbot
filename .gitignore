@@ -1,0 +1,41 @@
+# Secrets / local config
+.env
+
+# Models & vector database (hosted separately, e.g. Hugging Face — see README)
+models/
+llm/
+vectordb/
+whisper*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoints/
+
+# Scraped knowledge-base corpus — third-party text, never commit or
+# redistribute (see data/SOURCES.md). Only the source list is tracked.
+data/*.json
+!data/sources.json
+data/**/*.txt
+data/**/*.pkl
+chunks.pkl
+all_documents.json
+
+# Audio recordings
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
