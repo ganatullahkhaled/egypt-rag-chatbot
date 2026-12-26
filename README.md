@@ -320,7 +320,19 @@ expect roughly 1–3 minutes per answer on typical hardware.
 **Whisper adapter:** LoRA on `openai/whisper-small` (`r=32`, `alpha=64`,
 dropout `0.05`, target modules `q_proj`, `k_proj`, `v_proj`, `out_proj`).
 
-WER/CER for the published adapter are not reported yet. To measure them, run
+Results on 150 synthetic test sentences:
+
+| Model | Scoring | WER | CER | Exact matches |
+| --- | --- | --- | --- | --- |
+| `whisper-small` | raw | 31.66% | 7.77% | 4/150 |
+| `whisper-small` | normalized | 27.53% | 6.48% | 12/150 |
+| Fine-tuned (LoRA) | raw | 12.08% | 4.04% | 77/150 |
+| Fine-tuned (LoRA) | normalized | 11.33% | 3.75% | 79/150 |
+
+Normalized scoring ignores diacritics, punctuation and alef/hamza-on-alef
+variants.
+
+To reproduce, run
 [`notebooks/evaluate_whisper.ipynb`](notebooks/evaluate_whisper.ipynb) on a
 GPU. It scores the adapter and plain `whisper-small` on the 150 test sentences
 in [`data/whisper_test_sentences.csv`](data/whisper_test_sentences.csv).

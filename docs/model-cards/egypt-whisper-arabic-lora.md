@@ -31,9 +31,24 @@ Transcription forces Arabic decoding.
 `r=32`, `lora_alpha=64`, `lora_dropout=0.05`, target modules `q_proj`,
 `k_proj`, `v_proj`, `out_proj`. Requires `peft>=0.19.1`.
 
+## Evaluation
+
+150 test sentences, synthetic speech (gTTS). The sentences share templates
+with the training data.
+
+| Model | Scoring | WER | CER | Exact matches |
+| --- | --- | --- | --- | --- |
+| `whisper-small` | raw | 31.66% | 7.77% | 4/150 |
+| `whisper-small` | normalized | 27.53% | 6.48% | 12/150 |
+| Fine-tuned (LoRA) | raw | 12.08% | 4.04% | 77/150 |
+| Fine-tuned (LoRA) | normalized | 11.33% | 3.75% | 79/150 |
+
+Normalized scoring ignores diacritics, punctuation and alef/hamza-on-alef
+variants.
+
 ## Limitations
 
-- No published word-error-rate evaluation yet.
+- Evaluated on synthetic (gTTS) speech only, not on real speakers.
 - Tuned for the chatbot's question-answering setting; performance on
   other Arabic speech domains is unverified.
 
