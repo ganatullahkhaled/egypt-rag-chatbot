@@ -1,0 +1,30 @@
+# Egypt RAG Chatbot dependencies
+# NOTE: for CPU-only PyTorch (as used in development), install torch first from
+# the CPU wheel index, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Voice recording also needs PortAudio on the host
+# (Linux: sudo apt-get install libportaudio2 | macOS: brew install portaudio).
+
+torch>=2.2
+transformers>=4.40
+peft>=0.10
+accelerate>=0.29
+sentence-transformers>=2.7
+
+langchain>=0.2
+langchain-community>=0.2
+langchain-core>=0.2
+langchain-text-splitters>=0.2
+langchain-chroma>=0.1
+langchain-huggingface>=0.0.3
+chromadb>=0.5
+
+# Knowledge-base ingestion (scripts/build_vectordb.py)
+beautifulsoup4>=4.12
+lxml>=4.9
+
+librosa>=0.10
+sounddevice>=0.4
+soundfile>=0.12
+numpy>=1.26
+requests>=2.31
