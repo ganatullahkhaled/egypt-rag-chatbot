@@ -25,5 +25,5 @@ Egyptian heritage and crafts.
 
 ## License
 
-The chatbot code is MIT-licensed. This adapter remains subject to the
+This adapter remains subject to the
 terms of its base model.
