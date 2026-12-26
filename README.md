@@ -294,7 +294,7 @@ expect roughly 1–3 minutes per answer on typical hardware.
 
 ## Evaluation
 
-TODO: publish evaluation results before citing any numbers, e.g.
+Evaluation results are not yet published. Planned evaluation includes:
 
 - retrieval quality on a held-out Arabic question set,
 - answer groundedness / hallucination rate with and without verification,
