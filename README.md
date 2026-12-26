@@ -132,10 +132,58 @@ egypt-rag-chatbot/
 ├── scripts/
 │   └── build_vectordb.py # scrape/clean/chunk/embed -> ChromaDB
 ├── notebooks/
-│   └── demo.ipynb        # minimal demo using the src package
+│   ├── demo.ipynb        # minimal demo using the src package
+│   └── run_on_colab.ipynb # one-click Colab run (clone + models + chat)
 └── tests/
     └── test_smoke.py     # lightweight tests, no model downloads needed
 ```
+
+## Quickstart
+
+### Option A: Google Colab (no local install)
+
+Open [`notebooks/run_on_colab.ipynb`](notebooks/run_on_colab.ipynb) in
+Google Colab, select a T4 GPU runtime, and run the cells in order. The
+notebook clones this repository, downloads the models from Hugging Face,
+and starts an interactive chat. (It copies the vector database from the
+author's Google Drive; other users should rebuild it with
+`scripts/build_vectordb.py --from-urls` as shown below.)
+
+### Option B: Local (Python)
+
+```bash
+git clone https://github.com/ganatullahkhaled/egypt-rag-chatbot.git
+cd egypt-rag-chatbot
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+
+# Download the models from Hugging Face
+hf download GanatullahKhaled/egypt-rag-arabic-llm --local-dir models/merged-model
+hf download GanatullahKhaled/egypt-whisper-arabic-lora --local-dir models/whisper-adapter
+
+# Build the knowledge base from the documented source URLs
+python scripts/build_vectordb.py --from-urls --output vectordb
+
+cp .env.example .env             # optional: add GROQ_API_KEY for verification
+
+# Ask a question, or start the interactive chat
+python -m src.cli --question "ما هي أهم الصناعات عند المصريين القدماء؟" --show-sources
+python -m src.cli --interactive
+```
+
+### Option C: Docker
+
+Download the models and build the vector database as in Option B, then:
+
+```bash
+docker compose build
+docker compose run --rm chatbot --question "ما هي أهم الصناعات عند المصريين القدماء؟"
+docker compose run --rm chatbot              # interactive chat
+```
+
+CPU answers can take 1-3 minutes; a GPU (`DEVICE=cuda`) is much faster.
 
 ## Setup
 
@@ -144,7 +192,7 @@ PortAudio if you want microphone input
 (Linux: `sudo apt-get install libportaudio2`, macOS: `brew install portaudio`).
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ganatullahkhaled/egypt-rag-chatbot.git
 cd egypt-rag-chatbot
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
