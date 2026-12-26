@@ -317,12 +317,20 @@ expect roughly 1–3 minutes per answer on typical hardware.
 
 ## Evaluation
 
-Evaluation results are not yet published. Planned evaluation includes:
+**Whisper adapter:** LoRA on `openai/whisper-small` (`r=32`, `alpha=64`,
+dropout `0.05`, target modules `q_proj`, `k_proj`, `v_proj`, `out_proj`).
 
-- retrieval quality on a held-out Arabic question set,
-- answer groundedness / hallucination rate with and without verification,
-- Whisper word error rate (WER) on held-out Arabic speech,
-- end-to-end latency on CPU.
+WER/CER for the published adapter are not reported yet. To measure them, run
+[`notebooks/evaluate_whisper.ipynb`](notebooks/evaluate_whisper.ipynb) on a
+GPU. It scores the adapter and plain `whisper-small` on the 150 test sentences
+in [`data/whisper_test_sentences.csv`](data/whisper_test_sentences.csv).
+
+These sentences come from the development training notebook. The audio is
+synthetic (gTTS) and the sentences share templates with the training data, so
+the scores do not represent performance on real speakers.
+
+Still to be evaluated: retrieval quality, answer groundedness with and without
+verification, and end-to-end latency on CPU.
 
 ## Limitations
 

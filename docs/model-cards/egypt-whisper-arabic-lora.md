@@ -26,6 +26,11 @@ Load `openai/whisper-small` as the base model and attach this adapter
 with PEFT, as implemented in `src/speech.py` of the GitHub repository.
 Transcription forces Arabic decoding.
 
+## LoRA configuration
+
+`r=32`, `lora_alpha=64`, `lora_dropout=0.05`, target modules `q_proj`,
+`k_proj`, `v_proj`, `out_proj`. Requires `peft>=0.19.1`.
+
 ## Limitations
 
 - No published word-error-rate evaluation yet.
