@@ -1,0 +1,25 @@
+.git
+.github
+.env
+.venv
+__pycache__
+*.pyc
+.ipynb_checkpoints
+models/
+llm/
+vectordb/
+whisper_model_finalll/
+*.safetensors
+*.wav
+*.mp3
+*.m4a
+notebooks/
+tests/
+README.md
+# Scraped corpus (third-party text) — never in the image/build context
+data/*.json
+!data/sources.json
+data/**/*.txt
+data/**/*.pkl
+chunks.pkl
+all_documents.json
