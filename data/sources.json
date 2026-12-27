@@ -1,64 +1,84 @@
 {
-  "attempted_count": 22,
-  "description": "Source URLs attempted when building the Egypt RAG chatbot knowledge base. URLs and attribution only; scraped text is not redistributed in this repository.",
-  "included_count": 17,
+  "included_count": 41,
+  "description": "Source URLs in the final Egypt RAG chatbot knowledge base (41 documents, 8 categories), recovered from the built vector store metadata. URLs and attribution only; scraped text is not redistributed in this repository.",
   "sources": [
     {
       "category": "daily_life",
       "filename": "daily_life_01.txt",
       "status": "included",
-      "url": "https://ar.wikipedia.org/wiki/مصر_القديمة"
+      "url": "https://ar.wikipedia.org/wiki/المرأة_في_مصر_القديمة"
     },
     {
       "category": "daily_life",
       "filename": "daily_life_02.txt",
       "status": "included",
-      "url": "https://mawdoo3.com/الحياة_الاجتماعية_في_مصر_القديمة"
+      "url": "https://ar.wikipedia.org/wiki/مصر_القديمة"
     },
     {
       "category": "daily_life",
       "filename": "daily_life_03.txt",
       "status": "included",
-      "url": "https://hurghadalovers.com/ar/the-ancient-egyptian-family/"
+      "url": "https://arabicpost.net/ثقافة/2024/07/11/المصريين-القدماء-2/"
     },
     {
       "category": "daily_life",
       "filename": "daily_life_04.txt",
       "status": "included",
-      "url": "https://arabicpost.net/ثقافة/2024/07/11/المصريين-القدماء-2/"
+      "url": "https://hurghadalovers.com/ar/the-ancient-egyptian-family/"
     },
     {
       "category": "daily_life",
-      "status": "failed_or_too_short",
+      "filename": "daily_life_05.txt",
+      "status": "included",
       "url": "https://jazeeljo.com/ancegycivi/"
     },
     {
       "category": "daily_life",
       "filename": "daily_life_06.txt",
       "status": "included",
-      "url": "https://mused.com/ru/stories/272/kyf-knt-lhy-lywmy-fy-msr-lqdym-bljyz/"
+      "url": "https://mawdoo3.com/الحياة_الاجتماعية_في_مصر_القديمة"
     },
     {
       "category": "daily_life",
-      "status": "failed_or_too_short",
-      "url": "https://sis.gov.eg/ar/مصر/الثقافة/تنوع-الثقافة-المصرية/الثقافة-المصرية-القديمة/"
-    },
-    {
-      "category": "industries",
-      "filename": "industries_01.txt",
+      "filename": "daily_life_07.txt",
       "status": "included",
-      "url": "https://ar.wikipedia.org/wiki/الصناعة_في_مصر_القديمة"
+      "url": "https://mused.com/ru/stories/272/kyf-knt-lhy-lywmy-fy-msr-lqdym-bljyz/"
     },
     {
-      "category": "industries",
-      "filename": "industries_02.txt",
+      "category": "religion",
+      "filename": "religion_01.txt",
       "status": "included",
-      "url": "https://hurghadalovers.com/ar/industry-in-ancient-egypt/"
+      "url": "https://ar.wikipedia.org/wiki/آلهة_مصر_القديمة"
     },
     {
-      "category": "industries",
-      "status": "failed_or_too_short",
-      "url": "https://ancientegyptcivilization.com/industry-in-ancient-egypt/"
+      "category": "religion",
+      "filename": "religion_02.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/ديانة_قدماء_المصريين"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_03.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/كتاب_الموتى"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_04.txt",
+      "status": "included",
+      "url": "https://mawdoo3.com/أهمية_الديانة_المصرية_القديمة_ومصادرها_وخصائصها"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_05.txt",
+      "status": "included",
+      "url": "https://mused.com/ar/stories/359/ldyn-lmsry-lqdym-bmbd-lqsr/"
+    },
+    {
+      "category": "religion",
+      "filename": "religion_06.txt",
+      "status": "included",
+      "url": "https://www.marefa.org/الدين_في_مصر_القديمة"
     },
     {
       "category": "agriculture",
@@ -76,59 +96,155 @@
       "category": "agriculture",
       "filename": "agriculture_03.txt",
       "status": "included",
-      "url": "https://planting.mawdoo3.com/p/معلومات-عن-الزراعة-في-مصر-القديمة"
+      "url": "https://planting.mawdoo3.com/p/أدوات-الزراعة-في-مصر-القديمة"
     },
     {
       "category": "agriculture",
       "filename": "agriculture_04.txt",
       "status": "included",
-      "url": "https://planting.mawdoo3.com/p/أدوات-الزراعة-في-مصر-القديمة"
+      "url": "https://planting.mawdoo3.com/p/معلومات-عن-الزراعة-في-مصر-القديمة"
     },
     {
       "category": "agriculture",
       "filename": "agriculture_05.txt",
-      "note": "Scraped successfully (85 words) but dropped by the 150-word minimum.",
-      "status": "dropped_too_short",
-      "url": "https://aawsat.com/home/article/3230816/"
-    },
-    {
-      "category": "religion",
-      "filename": "religion_01.txt",
       "status": "included",
-      "url": "https://ar.wikipedia.org/wiki/ديانة_قدماء_المصريين"
+      "url": "https://www.marefa.org/الزراعة_في_مصر_القديمة"
     },
     {
-      "category": "religion",
-      "filename": "religion_02.txt",
+      "category": "industries",
+      "filename": "industries_01.txt",
       "status": "included",
-      "url": "https://www.marefa.org/الدين_في_مصر_القديمة"
+      "url": "https://ar.wikipedia.org/wiki/الصناعة_في_مصر_القديمة"
     },
     {
-      "category": "religion",
-      "filename": "religion_03.txt",
+      "category": "industries",
+      "filename": "industries_02.txt",
       "status": "included",
-      "url": "https://hafryat.com/ar/blog/الدين-في-زمن-الفراعنة"
+      "url": "https://hurghadalovers.com/ar/industry-in-ancient-egypt/"
     },
     {
-      "category": "religion",
-      "status": "failed_or_too_short",
-      "url": "https://egyptiangeographic.com/ar/news/show/65"
-    },
-    {
-      "category": "religion",
-      "filename": "religion_05.txt",
+      "category": "industries",
+      "filename": "industries_03.txt",
       "status": "included",
-      "url": "https://mawdoo3.com/أهمية_الديانة_المصرية_القديمة_ومصادرها_وخصائصها"
+      "url": "https://www.independentarabia.com/node/221546/"
     },
     {
-      "category": "religion",
-      "filename": "religion_06.txt",
+      "category": "industries",
+      "filename": "industries_04.txt",
       "status": "included",
-      "url": "https://mused.com/ar/stories/359/ldyn-lmsry-lqdym-bmbd-lqsr/"
+      "url": "https://www.skynewsarabia.com/varieties/1416968-%D8%B5%D9%86%D8%B9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D9%82%D8%AF%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D8%B9%D8%A9%D8%9F-%D9%88%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%A7%D8%B4%D8%AA%D9%87%D8%B1%D8%AA%D8%9F"
+    },
+    {
+      "category": "science_and_medicine",
+      "filename": "science_and_medicine_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/إمحوتب"
+    },
+    {
+      "category": "science_and_medicine",
+      "filename": "science_and_medicine_02.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/الرياضيات_في_مصر_القديمة"
+    },
+    {
+      "category": "science_and_medicine",
+      "filename": "science_and_medicine_03.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/الطب_في_مصر_القديمة"
+    },
+    {
+      "category": "science_and_medicine",
+      "filename": "science_and_medicine_04.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/بردية_إيبرس"
+    },
+    {
+      "category": "science_and_medicine",
+      "filename": "science_and_medicine_05.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/علم_الفلك_المصري"
+    },
+    {
+      "category": "science_and_medicine",
+      "filename": "science_and_medicine_06.txt",
+      "status": "included",
+      "url": "https://www.marefa.org/الطب_المصري_القديم"
+    },
+    {
+      "category": "art_and_architecture",
+      "filename": "art_and_architecture_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/أبو_الهول"
+    },
+    {
+      "category": "art_and_architecture",
+      "filename": "art_and_architecture_02.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/الأهرامات_المصرية"
+    },
+    {
+      "category": "art_and_architecture",
+      "filename": "art_and_architecture_03.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/العمارة_في_مصر_القديمة"
+    },
+    {
+      "category": "art_and_architecture",
+      "filename": "art_and_architecture_04.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/الفن_في_مصر_القديمة"
+    },
+    {
+      "category": "art_and_architecture",
+      "filename": "art_and_architecture_05.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/وادي_الملوك"
+    },
+    {
+      "category": "art_and_architecture",
+      "filename": "art_and_architecture_06.txt",
+      "status": "included",
+      "url": "https://www.marefa.org/العمارة_المصرية_القديمة"
+    },
+    {
+      "category": "government_and_military",
+      "filename": "government_and_military_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/فرعون"
+    },
+    {
+      "category": "government_and_military",
+      "filename": "government_and_military_02.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/ماعت"
+    },
+    {
+      "category": "government_and_military",
+      "filename": "government_and_military_03.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/وزير_(مصر_القديمة)"
     },
     {
       "category": "general",
       "filename": "general_01.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/أدب_مصري_قديم"
+    },
+    {
+      "category": "general",
+      "filename": "general_02.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/تاريخ_مصر_القديمة"
+    },
+    {
+      "category": "general",
+      "filename": "general_03.txt",
+      "status": "included",
+      "url": "https://ar.wikipedia.org/wiki/حجر_رشيد"
+    },
+    {
+      "category": "general",
+      "filename": "general_04.txt",
       "status": "included",
       "url": "https://www.tboacademy.com/ar/blog/exploring-ancient-culture-of-egypt"
     }

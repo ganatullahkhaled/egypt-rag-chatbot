@@ -2,12 +2,14 @@
 
 This reproduces the original knowledge-base build:
 
-* 22 Arabic web pages (see ``data/SOURCES.md`` / ``data/sources.json``)
-  across five categories — daily_life, industries, agriculture,
-  religion, general — are scraped with requests + BeautifulSoup.
+* 41 Arabic web pages (see ``data/SOURCES.md`` / ``data/sources.json``)
+  across eight categories — daily_life, religion, agriculture,
+  industries, science_and_medicine, art_and_architecture,
+  government_and_military, general — are scraped with requests +
+  BeautifulSoup.
 * Pages that fail or return almost no text are skipped; documents
-  shorter than 150 words after cleaning are dropped. In the original
-  build this left 17 documents (~56k words).
+  shorter than 150 words after cleaning are dropped. The original
+  build produced 428 unique chunks (~157k words).
 * Text is cleaned (navigation/short-line noise removed, Arabic text
   normalised), split into 1,000-character chunks with 150 characters
   of overlap (the original build used 2,500/500), embedded with
@@ -237,7 +239,27 @@ def chunk_documents(docs: list[dict], chunk_size: int, chunk_overlap: int) -> li
         length_function=len,
         separators=SEPARATORS,
     )
-    return splitter.split_documents(langchain_docs)
+    return dedupe_chunks(splitter.split_documents(langchain_docs))
+
+
+def dedupe_chunks(chunks: list) -> list:
+    """Drop chunks whose text repeats for the same source.
+
+    Guards against double ingestion: re-running a build over an
+    existing store (or scraping the same page twice) must not store
+    the same chunk more than once.
+    """
+    seen = set()
+    unique = []
+    for chunk in chunks:
+        key = (chunk.metadata.get("source", ""), chunk.page_content)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(chunk)
+    if len(unique) < len(chunks):
+        print(f"Deduplicated chunks: {len(chunks)} -> {len(unique)}")
+    return unique
 
 
 def build_vectordb(chunks: list, output: Path, settings: Settings) -> None:
@@ -310,7 +332,7 @@ def main(argv: list[str] | None = None) -> int:
             )
         included = sum(1 for s in sources if s.get("status") == "included")
         print(
-            f"Original build: {included} included / {len(sources)} attempted. "
+            f"Knowledge base: {included} included documents. "
             "Dry run only — nothing scraped or built."
         )
         return 0

@@ -6,8 +6,6 @@ It combines a LoRA fine-tuned Arabic LLM, a ChromaDB knowledge base,
 multilingual embeddings, fine-tuned Whisper voice input, and an optional
 Groq-based hallucination check. Everything runs locally on CPU.
 
-Developed in collaboration with Cairo University's Faculty of Archaeology.
-
 > **Status:** research / portfolio project. Model weights and the built
 > vector database are not stored in this repository (see
 > [Model downloads](#model-downloads)).
@@ -68,21 +66,19 @@ Developed in collaboration with Cairo University's Faculty of Archaeology.
 
 ## Knowledge base & data sources
 
-The knowledge base was built from **17 Arabic web documents**
-(~56k words after cleaning) about ancient Egyptian daily life,
-industries, agriculture, and religion, split into **167 chunks**
-(2,500 characters, 500 overlap) and embedded with
+The knowledge base was built from **41 Arabic web documents**
+across **eight categories** — daily life (7), religion (6),
+science and medicine (6), art and architecture (6), agriculture (5),
+industries (4), general history (4), and government and military (3) —
+split into **428 unique chunks** (2,500 characters, 500 overlap;
+~157k words across the unique chunks) and embedded with
 `intfloat/multilingual-e5-base` into ChromaDB.
 
-22 source URLs were attempted across five categories
-(`daily_life` 5 documents, `religion` 5, `agriculture` 4,
-`industries` 2, `general` 1 in the final corpus); 4 pages failed or
-returned too little content and 1 was dropped for being under
-150 words. Final-corpus source domains: `ar.wikipedia.org` (4),
-`hurghadalovers.com` (3), `mawdoo3.com` (2),
-`planting.mawdoo3.com` (2), `mused.com` (2), and one each from
-`arabicpost.net`, `marefa.org`, `hafryat.com`, and `tboacademy.com`.
-The full attempted-URL list, with per-URL status, is in
+Source domains: `ar.wikipedia.org` (23), `www.marefa.org` (4),
+`hurghadalovers.com` (3), `mused.com` (2), `mawdoo3.com` (2),
+`planting.mawdoo3.com` (2), and one each from
+`www.independentarabia.com`, `jazeeljo.com`, `www.skynewsarabia.com`,
+`arabicpost.net`, and `www.tboacademy.com`. The full source list is in
 [`data/SOURCES.md`](data/SOURCES.md)
 (machine-readable: [`data/sources.json`](data/sources.json)).
 
@@ -107,11 +103,12 @@ python scripts/build_vectordb.py --from-json path/to/all_documents.json --output
 python scripts/build_vectordb.py --dry-run
 ```
 
-The build script now uses 1,000-character chunks (150 overlap), so rebuilt
-stores have more chunks than the original.
+The build script deduplicates identical chunks before embedding and now
+uses 1,000-character chunks (150 overlap) by default, so rebuilt stores
+have more, smaller chunks than the original 428.
 
 Pages change over time, so a rebuild may not reproduce the exact
-original 167 chunks.
+original corpus.
 
 ## Repository structure
 
@@ -322,6 +319,11 @@ expect roughly 1–3 minutes per answer on typical hardware.
 
 **Whisper adapter:** LoRA on `openai/whisper-small` (`r=32`, `alpha=64`,
 dropout `0.05`, target modules `q_proj`, `k_proj`, `v_proj`, `out_proj`).
+It was trained on 2,829 generated Arabic sentences about ancient Egypt
+(kings and dynasties, monuments, daily life, religion, artifacts)
+converted to speech with Google TTS at 16 kHz, augmented with speed
+changes and background noise to 7,872 samples, and split by sentence
+into train / validation / test sets.
 
 Results on 150 synthetic test sentences:
 
@@ -344,9 +346,22 @@ These sentences come from the development training notebook. The audio is
 synthetic (gTTS) and the sentences share templates with the training data, so
 the scores do not represent performance on real speakers.
 
+On a separate held-out set of 296 original (non-augmented) synthetic test
+sentences, the fine-tuned model scored WER 11.09%, CER 3.11%, with exact
+matches on 157/296 sentences (53.0%); most remaining errors were historical
+proper nouns.
+
 **Arabic LLM:** [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache 2.0) fine-tuned
-with LoRA: `r=16`, `lora_alpha=32`, `lora_dropout=0.05`, target modules `q_proj`,
-`k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`.
+with QLoRA (4-bit NF4, double quantization, bf16 compute): LoRA `r=16`,
+`lora_alpha=32`, `lora_dropout=0.05`, target modules `q_proj`, `k_proj`,
+`v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`.
+
+Training data: 1,053 Arabic question-answer pairs about ancient Egypt in
+instruction format (949 train / 104 validation), covering the same eight
+categories as the knowledge base. Training ran for 3 epochs (177 steps,
+effective batch size 16, learning rate 2e-4 with a cosine schedule,
+max sequence length 1024) on an NVIDIA T4. Training loss fell from 2.41
+to 1.32 (final train loss 1.664; validation loss 1.647 at step 100).
 
 Still to be evaluated: retrieval quality, answer groundedness with and without
 verification, and end-to-end latency on CPU.

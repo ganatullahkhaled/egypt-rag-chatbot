@@ -22,9 +22,9 @@ class TestSourcesJson(unittest.TestCase):
         cls.sources = build.load_sources()
 
     def test_counts_match_original_build(self):
-        self.assertEqual(len(self.sources), 22)
+        self.assertEqual(len(self.sources), 41)
         included = [s for s in self.sources if s["status"] == "included"]
-        self.assertEqual(len(included), 17)
+        self.assertEqual(len(included), 41)
 
     def test_categories(self):
         included = [s for s in self.sources if s["status"] == "included"]
@@ -34,11 +34,14 @@ class TestSourcesJson(unittest.TestCase):
         self.assertEqual(
             counts,
             {
-                "daily_life": 5,
-                "religion": 5,
-                "agriculture": 4,
-                "industries": 2,
-                "general": 1,
+                "daily_life": 7,
+                "religion": 6,
+                "science_and_medicine": 6,
+                "art_and_architecture": 6,
+                "agriculture": 5,
+                "industries": 4,
+                "general": 4,
+                "government_and_military": 3,
             },
         )
 
@@ -98,3 +101,20 @@ class TestCleaning(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _Chunk:
+    def __init__(self, text, source):
+        self.page_content = text
+        self.metadata = {"source": source}
+
+
+class TestDedupeChunks(unittest.TestCase):
+    def test_identical_chunk_same_source_dropped(self):
+        chunks = [
+            _Chunk("نص واحد", "https://example.com/a"),
+            _Chunk("نص واحد", "https://example.com/a"),
+            _Chunk("نص واحد", "https://example.com/b"),
+            _Chunk("نص آخر", "https://example.com/a"),
+        ]
+        self.assertEqual(len(build.dedupe_chunks(chunks)), 3)
