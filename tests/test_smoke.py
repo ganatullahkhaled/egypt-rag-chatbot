@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import Settings
 from src.embeddings import embedding_kwargs
-from src.rag_pipeline import build_context, build_prompt, clean_answer
+from src.rag_pipeline import build_context, build_prompt, clean_answer, is_real_question
 from src.verify import verify_and_fix_answer
 
 
@@ -72,6 +72,13 @@ class TestEmbeddingPrefixes(unittest.TestCase):
         kw = embedding_kwargs(Settings())
         self.assertEqual(kw["encode_kwargs"]["prompt"], "passage: ")
         self.assertEqual(kw["query_encode_kwargs"]["prompt"], "query: ")
+
+
+class TestShortInput(unittest.TestCase):
+    def test_rejects_single_letter(self):
+        self.assertFalse(is_real_question("ز"))
+        self.assertFalse(is_real_question("؟؟"))
+        self.assertTrue(is_real_question("من هي نفرتيتي"))
 
 
 class TestVerifyFallback(unittest.TestCase):

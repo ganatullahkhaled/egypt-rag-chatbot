@@ -38,6 +38,14 @@ def print_formatted_answer(answer: str, width: int = 80) -> None:
     )
 
 
+TOO_SHORT_REPLY = "من فضلك اكتب سؤالاً كاملاً."
+
+
+def is_real_question(question: str) -> bool:
+    """A single letter or bare punctuation makes the model echo its prompt."""
+    return sum(ch.isalpha() for ch in question) >= 3
+
+
 def build_context(retrieved_chunks: list[tuple[Any, float]]) -> tuple[str, list[dict]]:
     """Turn retrieved (document, score) pairs into prompt context + sources."""
     context_parts: list[str] = []
@@ -102,6 +110,11 @@ class EgyptRAGChatbot:
         self, question: str, k: int = 3, show_sources: bool = False
     ) -> str:
         """Answer one Arabic question, grounded in the retrieved context."""
+        if not is_real_question(question):
+            if show_sources:
+                print(TOO_SHORT_REPLY)
+            return TOO_SHORT_REPLY
+
         retrieved = self.vectordb.similarity_search_with_score(question, k=k)
         context, sources_info = build_context(retrieved)
         prompt = build_prompt(context, question)
