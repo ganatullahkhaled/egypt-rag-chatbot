@@ -31,6 +31,13 @@ Transcription forces Arabic decoding.
 `r=32`, `lora_alpha=64`, `lora_dropout=0.05`, target modules `q_proj`,
 `k_proj`, `v_proj`, `out_proj`. Requires `peft>=0.19.1`.
 
+## Training
+
+Training data: 2,829 generated Arabic sentences about ancient Egyptian
+heritage, converted to speech with Google TTS (16 kHz mono), augmented with
+speed changes and background noise to 7,872 samples. Sentence-level split:
+5,508 train / 1,180 validation / 296 test (original, non-augmented).
+
 ## Evaluation
 
 150 test sentences, synthetic speech (gTTS). The sentences share templates
@@ -45,6 +52,10 @@ with the training data.
 
 Normalized scoring ignores diacritics, punctuation and alef/hamza-on-alef
 variants.
+
+On a separate held-out set of 296 original synthetic sentences, the
+fine-tuned model scored WER 11.09%, CER 3.11%, with 157/296 exact matches.
+Most remaining errors are historical proper nouns.
 
 ## Limitations
 
