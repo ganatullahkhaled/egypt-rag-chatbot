@@ -16,7 +16,7 @@ langchain-community>=0.2
 langchain-core>=0.2
 langchain-text-splitters>=0.2
 langchain-chroma>=0.1
-langchain-huggingface>=0.0.3
+langchain-huggingface>=0.3
 chromadb>=0.5
 
 # Knowledge-base ingestion (scripts/build_vectordb.py)

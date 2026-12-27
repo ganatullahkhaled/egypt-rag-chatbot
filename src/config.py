@@ -55,7 +55,7 @@ class Settings:
 
     # Generation (defaults preserved from the original notebook)
     max_new_tokens: int = 400
-    temperature: float = 0.3
+    temperature: float = 0.0
     top_p: float = 0.9
     repetition_penalty: float = 1.1
 

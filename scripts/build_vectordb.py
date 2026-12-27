@@ -9,8 +9,8 @@ This reproduces the original knowledge-base build:
   shorter than 150 words after cleaning are dropped. In the original
   build this left 17 documents (~56k words).
 * Text is cleaned (navigation/short-line noise removed, Arabic text
-  normalised), split into 2,500-character chunks with 500 characters
-  of overlap (167 chunks in the original build), embedded with
+  normalised), split into 1,000-character chunks with 150 characters
+  of overlap (the original build used 2,500/500), embedded with
   ``intfloat/multilingual-e5-base`` (normalised), and persisted to a
   Chroma collection named ``egypt_knowledge``. Chunk metadata keeps
   ``source`` (origin URL), ``category`` and ``filename`` for
@@ -46,6 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import Settings  # noqa: E402
+from src.embeddings import make_embeddings  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCES = REPO_ROOT / "data" / "sources.json"
@@ -131,6 +132,8 @@ def scrape_url(url: str, timeout: float = 15.0) -> str:
 
     soup = BeautifulSoup(response.content, "lxml")
     for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
+        tag.decompose()
+    for tag in soup.select(".reflist, .references, .mw-references-wrap, .navbox, #toc"):
         tag.decompose()
 
     main = (
@@ -239,13 +242,8 @@ def chunk_documents(docs: list[dict], chunk_size: int, chunk_overlap: int) -> li
 
 def build_vectordb(chunks: list, output: Path, settings: Settings) -> None:
     from langchain_chroma import Chroma
-    from langchain_huggingface import HuggingFaceEmbeddings
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=settings.embedding_model,
-        model_kwargs={"device": settings.device},
-        encode_kwargs={"normalize_embeddings": True},
-    )
+    embeddings = make_embeddings(settings)
     # from_documents appends, so drop any previous build first.
     Chroma(
         persist_directory=str(output),
@@ -285,8 +283,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES)
     parser.add_argument("--output", type=Path, default=Path("vectordb"))
-    parser.add_argument("--chunk-size", type=int, default=2500)
-    parser.add_argument("--chunk-overlap", type=int, default=500)
+    parser.add_argument("--chunk-size", type=int, default=1000)
+    parser.add_argument("--chunk-overlap", type=int, default=150)
     parser.add_argument("--min-words", type=int, default=MIN_WORDS)
     parser.add_argument(
         "--delay", type=float, default=2.0,

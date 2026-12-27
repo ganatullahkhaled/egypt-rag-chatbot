@@ -14,6 +14,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import Settings
+from src.embeddings import embedding_kwargs
 from src.rag_pipeline import build_context, build_prompt, clean_answer
 from src.verify import verify_and_fix_answer
 
@@ -64,6 +65,13 @@ class TestPromptBuilding(unittest.TestCase):
         prompt = build_prompt(context, "ما هي الصناعات؟")
         self.assertIn("ما هي الصناعات؟", prompt)
         self.assertIn(context, prompt)
+
+
+class TestEmbeddingPrefixes(unittest.TestCase):
+    def test_e5_prefixes(self):
+        kw = embedding_kwargs(Settings())
+        self.assertEqual(kw["encode_kwargs"]["prompt"], "passage: ")
+        self.assertEqual(kw["query_encode_kwargs"]["prompt"], "query: ")
 
 
 class TestVerifyFallback(unittest.TestCase):

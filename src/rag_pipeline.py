@@ -13,6 +13,7 @@ import textwrap
 from typing import Any
 
 from .config import Settings
+from .embeddings import make_embeddings
 from .llm import ArabicLLM
 from .verify import verify_and_fix_answer
 
@@ -85,15 +86,10 @@ class EgyptRAGChatbot:
         """Load embeddings + ChromaDB lazily on first use."""
         if self._vectordb is None:
             from langchain_chroma import Chroma
-            from langchain_huggingface import HuggingFaceEmbeddings
 
             s = self.settings
             logger.info("Loading embedding model %s", s.embedding_model)
-            embeddings = HuggingFaceEmbeddings(
-                model_name=s.embedding_model,
-                model_kwargs={"device": s.device},
-                encode_kwargs={"normalize_embeddings": True},
-            )
+            embeddings = make_embeddings(s)
             logger.info("Loading vector database from %s", s.vectordb_path)
             self._vectordb = Chroma(
                 persist_directory=s.vectordb_path,

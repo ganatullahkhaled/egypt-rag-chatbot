@@ -107,6 +107,9 @@ python scripts/build_vectordb.py --from-json path/to/all_documents.json --output
 python scripts/build_vectordb.py --dry-run
 ```
 
+The build script now uses 1,000-character chunks (150 overlap), so rebuilt
+stores have more chunks than the original.
+
 Pages change over time, so a rebuild may not reproduce the exact
 original 167 chunks.
 
@@ -280,7 +283,7 @@ All settings come from environment variables (see `.env.example`):
 | `COLLECTION_NAME` | `egypt_knowledge` | Chroma collection name |
 | `DEVICE` | `cpu` | Inference device |
 | `MAX_NEW_TOKENS` | `400` | Generation length limit |
-| `TEMPERATURE` / `TOP_P` | `0.3` / `0.9` | Sampling parameters |
+| `TEMPERATURE` / `TOP_P` | `0` / `0.9` | `0` = no sampling; `TOP_P` applies only when sampling |
 | `GROQ_API_KEY` | *(empty)* | Enables the verification step |
 | `GROQ_MODEL` | `openai/gpt-oss-120b` | Verification model |
 

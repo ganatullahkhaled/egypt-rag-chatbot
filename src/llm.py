@@ -76,9 +76,11 @@ class ArabicLLM:
             outputs = self._model.generate(
                 **inputs,
                 max_new_tokens=s.max_new_tokens,
-                temperature=s.temperature,
-                top_p=s.top_p,
-                do_sample=True,
+                **(
+                    {"do_sample": True, "temperature": s.temperature, "top_p": s.top_p}
+                    if s.temperature > 0
+                    else {"do_sample": False}
+                ),
                 repetition_penalty=s.repetition_penalty,
                 pad_token_id=self._tokenizer.pad_token_id,
                 eos_token_id=self._tokenizer.eos_token_id,
